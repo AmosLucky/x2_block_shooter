@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:x2_block_shooter/about_page.dart';
 import 'package:x2_block_shooter/audio_player.dart';
 import 'package:x2_block_shooter/instruction.dart';
@@ -56,7 +57,9 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
 
   @override
   void initState() {
-     BackgroundMusicPlayer.play();
+    _loadSoundPreference();
+
+     
     
     super.initState();
     columns = List.generate(columnsCount, (_) => []);
@@ -79,6 +82,15 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
    
 
   }
+
+  Future<void> _loadSoundPreference() async {
+  final prefs = await SharedPreferences.getInstance();
+  final enabled = prefs.getBool('soundEnabled') ?? true;
+  setState(() {
+    BackgroundMusicPlayer.toggleSound(enabled);
+    BackgroundMusicPlayer.play();
+  });
+}
 
   @override
   void dispose() {
@@ -254,7 +266,46 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
       drawer: Drawer(
         child: ListView(
           children: [
-            DrawerHeader(child: Container()),
+            //DrawerHeader(child: Container()),
+             const DrawerHeader(
+        decoration: BoxDecoration(color: Colors.blueGrey),
+        child: Center(
+          child: Text(
+            "x2 Block Shooter Menu",
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+        ),
+      ),
+      SwitchListTile(
+        title: const Text("Sound Enabled"),
+        secondary: const Icon(Icons.volume_up),
+        value: BackgroundMusicPlayer.soundEnabled,
+        onChanged: (val) async {
+          setState(() {
+            BackgroundMusicPlayer.toggleSound(val);
+          });
+          final prefs = await SharedPreferences.getInstance();
+          prefs.setBool('soundEnabled', val);
+        },
+      ),
+      // ListTile(
+      //   leading: const Icon(Icons.pause_circle),
+      //   title: const Text("Pause Game"),
+      //   onTap: () async {
+      //     await BackgroundMusicPlayer.pauseSound();
+      //     await BackgroundMusicPlayer.pause();
+      //     Navigator.pop(context);
+      //   },
+      // ),
+      // ListTile(
+      //   leading: const Icon(Icons.play_circle),
+      //   title: const Text("Resume Game"),
+      //   onTap: () async {
+      //     await BackgroundMusicPlayer.resumeSound();
+      //     await BackgroundMusicPlayer.resume();
+      //     Navigator.pop(context);
+      //   },
+      // ),
 
             ListTile(leading: Icon(Icons.book),
             title: Text("How to play"),

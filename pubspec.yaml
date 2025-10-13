@@ -72,6 +72,7 @@ flutter:
   assets:
      - assets/images/
      - assets/music/
+     - assets/font/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
@@ -87,7 +88,7 @@ flutter:
   fonts:
      - family: RussoOne
        fonts:
-         - asset: fonts/RussoOne-Regular.ttf
+         - asset: assets/font/RussoOne-Regular.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro
