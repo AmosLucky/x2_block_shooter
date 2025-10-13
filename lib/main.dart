@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:x2_block_shooter/about_page.dart';
 import 'package:x2_block_shooter/audio_player.dart';
+import 'package:x2_block_shooter/instruction.dart';
 import "./card.dart";
 
 void main() {
@@ -248,6 +250,30 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
             tooltip: 'Restart',
           )
         ],
+      ),
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            DrawerHeader(child: Container()),
+
+            ListTile(leading: Icon(Icons.book),
+            title: Text("How to play"),
+            onTap: (){
+              var route = MaterialPageRoute(builder: (b)=>InstructionPage());
+              Navigator.push(context, route);
+            },
+            ),
+
+
+            ListTile(leading: Icon(Icons.gamepad),
+            title: Text("About this Game"),
+            onTap: (){
+              var route = MaterialPageRoute(builder: (b)=>AboutPage());
+              Navigator.push(context, route);
+            },
+            )
+          ],
+        ),
       ),
       body: LayoutBuilder(builder: (context, constraints) {
         final boardTopPadding = 20.0;
