@@ -13,7 +13,7 @@ class X2BlockShooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'x2 Block Shooter - Row Merge',
+      title: 'x2 Block Shooter Merge',
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: const Color(0xFF0F1724),
         useMaterial3: true,
@@ -54,6 +54,7 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
 
   @override
   void initState() {
+     BackgroundMusicPlayer.play();
     
     super.initState();
     columns = List.generate(columnsCount, (_) => []);
@@ -73,7 +74,7 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
       }
     });
 
-    BackgroundMusicPlayer.play();
+   
 
   }
 
@@ -416,6 +417,7 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
                                   fontSize: 28,
                                   fontWeight: FontWeight.bold,
                                   color: Colors.black87,
+                                  fontFamily: "RussoOne"
                                 ),
                               ),
                             ),
@@ -445,7 +447,9 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
                             child: Text(
                               nextCard.toString(),
                               style: const TextStyle(
-                                  fontSize: 20, fontWeight: FontWeight.bold, color: Colors.black87),
+                                  fontSize: 20, 
+                                  fontFamily: "RussoOne",
+                                  fontWeight: FontWeight.bold, color: Colors.black87),
                             ),
                           ),
                         ),
