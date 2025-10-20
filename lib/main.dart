@@ -288,24 +288,24 @@ class _GamePageState extends State<GamePage> with TickerProviderStateMixin {
           prefs.setBool('soundEnabled', val);
         },
       ),
-      // ListTile(
-      //   leading: const Icon(Icons.pause_circle),
-      //   title: const Text("Pause Game"),
-      //   onTap: () async {
-      //     await BackgroundMusicPlayer.pauseSound();
-      //     await BackgroundMusicPlayer.pause();
-      //     Navigator.pop(context);
-      //   },
-      // ),
-      // ListTile(
-      //   leading: const Icon(Icons.play_circle),
-      //   title: const Text("Resume Game"),
-      //   onTap: () async {
-      //     await BackgroundMusicPlayer.resumeSound();
-      //     await BackgroundMusicPlayer.resume();
-      //     Navigator.pop(context);
-      //   },
-      // ),
+      ListTile(
+        leading: const Icon(Icons.pause_circle),
+        title: const Text("Pause Game"),
+        onTap: () async {
+          await BackgroundMusicPlayer.pauseSound();
+          await BackgroundMusicPlayer.pause();
+          Navigator.pop(context);
+        },
+      ),
+      ListTile(
+        leading: const Icon(Icons.play_circle),
+        title: const Text("Resume Game"),
+        onTap: () async {
+          await BackgroundMusicPlayer.resumeSound();
+          await BackgroundMusicPlayer.resume();
+          Navigator.pop(context);
+        },
+      ),
 
             ListTile(leading: Icon(Icons.book),
             title: Text("How to play"),
